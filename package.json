@@ -1,0 +1,15 @@
+{
+  "name": "wt2-10-salimzhan",
+  "version": "1.0.0",
+  "description": "Assignment 1 - University Course Platform (AITU GPA Calculator)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "Dias Salimzhan (254959)",
+  "license": "ISC",
+  "type": "commonjs"
+}
