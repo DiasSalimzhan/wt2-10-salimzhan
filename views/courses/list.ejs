@@ -1,0 +1,123 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <div class="card-header-row">
+    <h2>Courses Catalog (<%= total %>)</h2>
+    <a href="/courses/new" class="btn btn-primary">+ Add Course</a>
+  </div>
+
+  <% if (flash) { %>
+    <div class="flash-box" role="status"><%= flash %></div>
+  <% } %>
+
+  <form action="/courses" method="GET" class="filter-form">
+    <div class="field">
+      <label for="filter-q">Search (code or title)</label>
+      <input id="filter-q" name="q" type="text" value="<%= filters.q %>" placeholder="e.g. WT1208 or Algorithms">
+    </div>
+
+    <div class="field">
+      <label for="filter-language">Language</label>
+      <select id="filter-language" name="language">
+        <option value="">All languages</option>
+        <option value="en" <%= filters.language === 'en' ? 'selected' : '' %>>English (en)</option>
+        <option value="ru" <%= filters.language === 'ru' ? 'selected' : '' %>>Russian (ru)</option>
+        <option value="kz" <%= filters.language === 'kz' ? 'selected' : '' %>>Kazakh (kz)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="filter-sort">Sort by</label>
+      <select id="filter-sort" name="sort">
+        <option value="">Default (Code)</option>
+        <option value="code" <%= filters.sort === 'code' ? 'selected' : '' %>>Code</option>
+        <option value="title" <%= filters.sort === 'title' ? 'selected' : '' %>>Title</option>
+        <option value="credits" <%= filters.sort === 'credits' ? 'selected' : '' %>>Credits</option>
+        <option value="trimester" <%= filters.sort === 'trimester' ? 'selected' : '' %>>Trimester</option>
+        <option value="capacity" <%= filters.sort === 'capacity' ? 'selected' : '' %>>Capacity</option>
+        <option value="createdAt" <%= filters.sort === 'createdAt' ? 'selected' : '' %>>Created Date</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="filter-order">Order</label>
+      <select id="filter-order" name="order">
+        <option value="asc" <%= filters.order !== 'desc' ? 'selected' : '' %>>Ascending</option>
+        <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="filter-limit">Per page</label>
+      <select id="filter-limit" name="limit">
+        <option value="5" <%= Number(filters.limit) === 5 ? 'selected' : '' %>>5</option>
+        <option value="10" <%= Number(filters.limit) === 10 ? 'selected' : '' %>>10</option>
+        <option value="20" <%= Number(filters.limit) === 20 ? 'selected' : '' %>>20</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Apply</button>
+      <a href="/courses" class="btn btn-secondary">Reset</a>
+    </div>
+  </form>
+
+  <% if (courses.length === 0) { %>
+    <p class="empty-state">No courses matched your criteria.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Credits</th>
+            <th>Trimester</th>
+            <th>Language</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% courses.forEach((course) => { %>
+            <tr>
+              <td><a href="/courses/<%= course.id %>"><strong><%= course.code %></strong></a></td>
+              <td><%= course.title %></td>
+              <td><%= course.credits %></td>
+              <td><%= course.trimester %></td>
+              <td><span class="lang-pill"><%= course.language.toUpperCase() %></span></td>
+              <td><%= course.capacity %></td>
+              <td class="row-actions">
+                <a href="/courses/<%= course.id %>" class="btn btn-secondary btn-sm">View</a>
+                <a href="/courses/<%= course.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+                <form action="/courses/<%= course.id %>/delete" method="POST" class="inline-form" data-confirm="Delete course <%= course.code %>?">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (pagination && pagination.totalPages > 1) { %>
+      <nav class="pagination" aria-label="Course pages">
+        <% if (pagination.hasPrev) { %>
+          <a href="<%= buildPageUrl(filters, pagination.page - 1) %>" class="btn btn-secondary btn-sm">&larr; Previous</a>
+        <% } else { %>
+          <span class="btn btn-disabled btn-sm">&larr; Previous</span>
+        <% } %>
+
+        <span class="page-info">Page <%= pagination.page %> of <%= pagination.totalPages %></span>
+
+        <% if (pagination.hasNext) { %>
+          <a href="<%= buildPageUrl(filters, pagination.page + 1) %>" class="btn btn-secondary btn-sm">Next &rarr;</a>
+        <% } else { %>
+          <span class="btn btn-disabled btn-sm">Next &rarr;</span>
+        <% } %>
+      </nav>
+    <% } %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
