@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h2>Welcome to the University Course Platform</h2>
+  <p class="lead">
+    Manage university courses for Astana IT University (Variant 10) with Express 5, EJS server-rendered views,
+    MVC separation, custom middleware, and the integrated AITU GPA Calculator.
+  </p>
+
+  <div class="actions">
+    <a href="/courses" class="btn btn-primary">Browse Courses</a>
+    <a href="/courses/new" class="btn btn-secondary">Add New Course</a>
+    <a href="/calculator" class="btn btn-secondary">Open GPA Calculator</a>
+    <a href="/about" class="btn btn-secondary">About Student &amp; Domain</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Available JSON Endpoints</h2>
+  <ul class="link-list">
+    <li><a href="/api/courses"><code>GET /api/courses</code></a> — Read-only course catalog (supports <code>q</code>, <code>language</code>, <code>sort</code>, <code>order</code>, <code>page</code>, <code>limit</code>)</li>
+    <li><a href="/api/courses/a1b2c3d4-1001-4a01-9001-000000000001"><code>GET /api/courses/:id</code></a> — Single course record by UUID</li>
+    <li><a href="/api/calculate?name=WT1208&amp;credits=5&amp;percentage=96"><code>GET /api/calculate</code></a> — AITU GPA Calculator JSON API</li>
+  </ul>
+</section>
+
+<%- include('partials/footer') %>

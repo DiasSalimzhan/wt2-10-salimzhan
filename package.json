@@ -1,15 +1,27 @@
 {
   "name": "wt2-10-salimzhan",
-  "version": "1.0.0",
-  "description": "Assignment 1 - University Course Platform (AITU GPA Calculator)",
+  "version": "2.0.0",
+  "description": "Assignment 2 - University Course Platform (Express 5 + EJS MVC Architecture)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test"
   },
-  "keywords": [],
+  "keywords": [
+    "express",
+    "ejs",
+    "mvc",
+    "aitu"
+  ],
   "author": "Dias Salimzhan (254959)",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
 }
