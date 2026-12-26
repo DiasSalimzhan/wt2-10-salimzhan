@@ -1,0 +1,129 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h2><%= mode === 'edit' ? 'Edit Course' : 'Create New Course' %></h2>
+
+  <% const errorList = Object.values(errors || {}); %>
+  <% if (errorList.length > 0) { %>
+    <div class="error-box" role="alert">
+      <strong>Please fix the following errors:</strong>
+      <ul>
+        <% errorList.forEach((msg) => { %>
+          <li><%= msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="<%= action %>" method="POST" class="stack-form">
+    <div class="field">
+      <label for="course-code">Course Code (e.g. WT1208)</label>
+      <input
+        id="course-code"
+        name="code"
+        type="text"
+        required
+        minlength="4"
+        maxlength="10"
+        pattern="[A-Z]{2,4}[0-9]{4}"
+        title="2 to 4 uppercase letters followed by 4 digits, e.g. WT1208"
+        value="<%= values.code %>"
+      >
+      <% if (errors && errors.code) { %>
+        <small class="field-error"><%= errors.code %></small>
+      <% } %>
+    </div>
+
+    <div class="field">
+      <label for="course-title">Course Title</label>
+      <input
+        id="course-title"
+        name="title"
+        type="text"
+        required
+        minlength="3"
+        maxlength="120"
+        value="<%= values.title %>"
+      >
+      <% if (errors && errors.title) { %>
+        <small class="field-error"><%= errors.title %></small>
+      <% } %>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="field">
+        <label for="course-credits">Credits (1&ndash;10)</label>
+        <input
+          id="course-credits"
+          name="credits"
+          type="number"
+          required
+          min="1"
+          max="10"
+          step="1"
+          value="<%= values.credits %>"
+        >
+        <% if (errors && errors.credits) { %>
+          <small class="field-error"><%= errors.credits %></small>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="course-trimester">Trimester (1&ndash;12)</label>
+        <input
+          id="course-trimester"
+          name="trimester"
+          type="number"
+          required
+          min="1"
+          max="12"
+          step="1"
+          value="<%= values.trimester %>"
+        >
+        <% if (errors && errors.trimester) { %>
+          <small class="field-error"><%= errors.trimester %></small>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="field">
+        <label for="course-language">Language</label>
+        <select id="course-language" name="language" required>
+          <option value="en" <%= values.language === 'en' ? 'selected' : '' %>>English (en)</option>
+          <option value="ru" <%= values.language === 'ru' ? 'selected' : '' %>>Russian (ru)</option>
+          <option value="kz" <%= values.language === 'kz' ? 'selected' : '' %>>Kazakh (kz)</option>
+        </select>
+        <% if (errors && errors.language) { %>
+          <small class="field-error"><%= errors.language %></small>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="course-capacity">Capacity (5&ndash;500)</label>
+        <input
+          id="course-capacity"
+          name="capacity"
+          type="number"
+          required
+          min="5"
+          max="500"
+          step="1"
+          value="<%= values.capacity %>"
+        >
+        <% if (errors && errors.capacity) { %>
+          <small class="field-error"><%= errors.capacity %></small>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">
+        <%= mode === 'edit' ? 'Save Changes' : 'Create Course' %>
+      </button>
+      <a href="<%= mode === 'edit' && values.id ? '/courses/' + values.id : '/courses' %>" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

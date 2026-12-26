@@ -1,0 +1,31 @@
+{
+  "name": "wt2-10-salimzhan",
+  "version": "3.0.0",
+  "description": "Assignment 3 - University Course Platform (Express 5 + PostgreSQL + Open Library API)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "node db/setup.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "mvc",
+    "postgresql",
+    "aitu"
+  ],
+  "author": "Dias Salimzhan (254959)",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

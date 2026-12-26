@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h2>About This Project</h2>
+  <dl class="detail-grid">
+    <dt>Student Name</dt>
+    <dd>Dias Salimzhan</dd>
+
+    <dt>Student ID</dt>
+    <dd>254959</dd>
+
+    <dt>Group</dt>
+    <dd>SE-2522</dd>
+
+    <dt>Variant</dt>
+    <dd>Variant 10 — University Course Platform</dd>
+
+    <dt>Main Resource</dt>
+    <dd>Course (<code>code</code>, <code>title</code>, <code>credits</code>, <code>trimester</code>, <code>language</code>, <code>capacity</code>)</dd>
+
+    <dt>Architecture</dt>
+    <dd>Express 5 + EJS with MVC layers (Routes, Controllers, Services, Repository, Custom Middleware)</dd>
+
+    <dt>Business Rule</dt>
+    <dd>Course <code>code</code> must be unique across the catalog (case-insensitive); duplicates return <code>409 Conflict</code>.</dd>
+  </dl>
+  <div class="actions">
+    <a href="/courses" class="btn btn-primary">View Courses</a>
+    <a href="/" class="btn btn-secondary">Back Home</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

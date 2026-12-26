@@ -1,0 +1,239 @@
+[
+  {
+    "id": "4ca4742a-03ea-4079-bd3e-3ce06dc60c1d",
+    "input": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95,
+          "letter": "A",
+          "points": 4
+        }
+      ],
+      "totalCredits": 5,
+      "gpa": 4,
+      "standing": "Dean’s List (High Standing)"
+    },
+    "createdAt": "2026-12-17T11:40:29.648Z"
+  },
+  {
+    "id": "fa9a07f3-698a-47a0-8f01-27aef242dd9d",
+    "input": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95,
+          "letter": "A",
+          "points": 4
+        }
+      ],
+      "totalCredits": 5,
+      "gpa": 4,
+      "standing": "Dean’s List (High Standing)"
+    },
+    "createdAt": "2026-12-17T11:31:07.186Z"
+  },
+  {
+    "id": "ccc8aac1-076c-4b98-9a7b-65e5c344b774",
+    "input": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95,
+          "letter": "A",
+          "points": 4
+        }
+      ],
+      "totalCredits": 5,
+      "gpa": 4,
+      "standing": "Dean’s List (High Standing)"
+    },
+    "createdAt": "2026-12-12T18:56:46.601Z"
+  },
+  {
+    "id": "17e2ee7e-5a20-4ce7-b4a0-d407ba5525d9",
+    "input": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "name": "WebTech",
+          "credits": 5,
+          "percentage": 95,
+          "letter": "A",
+          "points": 4
+        }
+      ],
+      "totalCredits": 5,
+      "gpa": 4,
+      "standing": "Dean’s List (High Standing)"
+    },
+    "createdAt": "2026-12-12T18:42:27.575Z"
+  },
+  {
+    "id": "0483bfd1-f5fc-4ae8-978c-fa764dd56396",
+    "input": {
+      "courses": [
+        {
+          "name": "Web Technologies 2",
+          "credits": 5,
+          "percentage": 95
+        },
+        {
+          "name": "Algorithms & Data Structures",
+          "credits": 5,
+          "percentage": 88
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "name": "Web Technologies 2",
+          "credits": 5,
+          "percentage": 95,
+          "letter": "A",
+          "points": 4
+        },
+        {
+          "name": "Algorithms & Data Structures",
+          "credits": 5,
+          "percentage": 88,
+          "letter": "B+",
+          "points": 3.33
+        }
+      ],
+      "totalCredits": 10,
+      "gpa": 3.67,
+      "standing": "Dean’s List (High Standing)"
+    },
+    "createdAt": "2026-12-12T18:38:39.006Z"
+  },
+  {
+    "id": "a750f966-7069-4413-8c12-550bf7aa4a58",
+    "input": {
+      "courses": [
+        {
+          "name": "Web Technologies 2",
+          "credits": 5,
+          "percentage": 95
+        },
+        {
+          "name": "Algorithms & Data Structures",
+          "credits": 5,
+          "percentage": 88
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "name": "Web Technologies 2",
+          "credits": 5,
+          "percentage": 95,
+          "letter": "A",
+          "points": 4
+        },
+        {
+          "name": "Algorithms & Data Structures",
+          "credits": 5,
+          "percentage": 88,
+          "letter": "B+",
+          "points": 3.33
+        }
+      ],
+      "totalCredits": 10,
+      "gpa": 3.67,
+      "standing": "Dean’s List (High Standing)"
+    },
+    "createdAt": "2026-12-11T09:47:02.130Z"
+  },
+  {
+    "id": "ebcd411b-a3a6-4760-ac88-a6a7c57db4d9",
+    "input": {
+      "courses": [
+        {
+          "name": "Web Technologies 2",
+          "credits": 5,
+          "percentage": 95
+        },
+        {
+          "name": "Algorithms & Data Structures",
+          "credits": 5,
+          "percentage": 88
+        },
+        {
+          "name": "оо",
+          "credits": 5,
+          "percentage": 77
+        }
+      ]
+    },
+    "result": {
+      "courses": [
+        {
+          "name": "Web Technologies 2",
+          "credits": 5,
+          "percentage": 95,
+          "letter": "A",
+          "points": 4
+        },
+        {
+          "name": "Algorithms & Data Structures",
+          "credits": 5,
+          "percentage": 88,
+          "letter": "B+",
+          "points": 3.33
+        },
+        {
+          "name": "оо",
+          "credits": 5,
+          "percentage": 77,
+          "letter": "B-",
+          "points": 2.67
+        }
+      ],
+      "totalCredits": 15,
+      "gpa": 3.33,
+      "standing": "Good Standing"
+    },
+    "createdAt": "2026-12-11T09:32:31.530Z"
+  }
+]

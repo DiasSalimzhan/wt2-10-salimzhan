@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <div class="card-header-row">
+    <h2><%= course.code %> &mdash; <%= course.title %></h2>
+    <span class="lang-pill"><%= course.language.toUpperCase() %></span>
+  </div>
+
+  <% if (flash) { %>
+    <div class="flash-box" role="status"><%= flash %></div>
+  <% } %>
+
+  <dl class="detail-grid">
+    <dt>ID (UUID)</dt>
+    <dd><code><%= course.id %></code></dd>
+
+    <dt>Course Code</dt>
+    <dd><%= course.code %></dd>
+
+    <dt>Title</dt>
+    <dd><%= course.title %></dd>
+
+    <dt>Credits</dt>
+    <dd><%= course.credits %></dd>
+
+    <dt>Trimester</dt>
+    <dd><%= course.trimester %></dd>
+
+    <dt>Language</dt>
+    <dd><%= course.language %></dd>
+
+    <dt>Capacity</dt>
+    <dd><%= course.capacity %> students</dd>
+
+    <dt>Created At</dt>
+    <dd><%= course.createdAt %></dd>
+
+    <dt>Updated At</dt>
+    <dd><%= course.updatedAt %></dd>
+  </dl>
+
+  <div class="actions">
+    <a href="/courses/<%= course.id %>/edit" class="btn btn-primary">Edit Course</a>
+    <a href="/api/courses/<%= course.id %>" class="btn btn-secondary">View JSON</a>
+    <a href="/courses" class="btn btn-secondary">Back to Catalog</a>
+    <form action="/courses/<%= course.id %>/delete" method="POST" class="inline-form" data-confirm="Are you sure you want to delete <%= course.code %>?">
+      <button type="submit" class="btn btn-danger">Delete Course</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,401 @@
+{
+  "info": {
+    "name": "WT2 Variant 10 - University Course Platform (A3)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "createdCourseId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET /api/courses (list, search, filter, sort, pagination)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses?q=Web&language=en&sort=code&order=asc&page=1&limit=10"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response has data array and meta object', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('data').that.is.an('array');",
+              "    pm.expect(json).to.have.property('meta').that.is.an('object');",
+              "    pm.expect(json.meta).to.have.all.keys('page', 'limit', 'total');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. POST /api/courses (create & save ID)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"TEST999\",\n  \"title\": \"Postman Automated Testing\",\n  \"credits\": 5,\n  \"trimester\": 4,\n  \"language\": \"en\",\n  \"capacity\": 20,\n  \"topic\": \"software testing\"\n}"
+        },
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Location header exists and response has id', function () {",
+              "    pm.response.to.have.header('Location');",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('id');",
+              "    pm.collectionVariables.set('createdCourseId', json.id);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. GET /api/courses/:id (with enrollments JOIN)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/1?include=external"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Course has enrollments array', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('id');",
+              "    pm.expect(json).to.have.property('enrollments').that.is.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. PUT /api/courses/:id (update created course)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"TEST999\",\n  \"title\": \"Postman Testing Updated\",\n  \"credits\": 6,\n  \"trimester\": 4,\n  \"language\": \"en\",\n  \"capacity\": 25,\n  \"topic\": \"software testing\"\n}"
+        },
+        "url": "{{baseUrl}}/api/courses/{{createdCourseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Updated title matches', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.title).to.eql('Postman Testing Updated');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. GET /api/courses/:id/enrollments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/1/enrollments"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response is an array', function () {",
+              "    pm.expect(pm.response.json()).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. POST /api/courses/:id/enrollments (transaction)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": 1,\n  \"grade_percent\": 95,\n  \"status\": \"enrolled\"\n}"
+        },
+        "url": "{{baseUrl}}/api/courses/{{createdCourseId}}/enrollments"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Enrollment has student_id and course_id', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('student_id');",
+              "    pm.expect(json).to.have.property('course_id');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. GET /api/reports/enrollments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/enrollments"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Report returns array with enrolled_count', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.be.an('array');",
+              "    pm.expect(json[0]).to.have.property('enrolled_count');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. GET /api/external/books?q=javascript",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/external/books?q=javascript"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Cleaned external JSON has books array', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('books').that.is.an('array');",
+              "    pm.expect(json).to.have.property('returnedCount');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. [Negative 400] POST /api/courses (validation / CHECK error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"BAD001\",\n  \"title\": \"Invalid Credits Course\",\n  \"credits\": -5,\n  \"trimester\": 4,\n  \"language\": \"en\",\n  \"capacity\": 10\n}"
+        },
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Response has error message', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('error');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. [Negative 400] GET /api/courses/invalid-id (bad syntax)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/invalid-id"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Response has error message', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('error');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. [Negative 404] GET /api/courses/99999 (not found)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/99999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test('Response has error message', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('error');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. [Negative 409] POST /api/courses (duplicate code)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"WT1208\",\n  \"title\": \"Duplicate Course\",\n  \"credits\": 5,\n  \"trimester\": 4,\n  \"language\": \"en\",\n  \"capacity\": 30\n}"
+        },
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 409', function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "pm.test('Response has error message', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('error');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. [Negative 409] DELETE /api/courses/1 (referenced row)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/courses/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 409', function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "pm.test('Response has error message', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('error');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. [Negative 400] GET /api/external/books?q=a (invalid input)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/external/books?q=a"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Response has error message', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('error');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "a1b2c3d4-1001-4a01-9001-000000000001",
+    "code": "WT1208",
+    "title": "Web Technologies 2 (Back End) - Dias Salimzhan (254959)",
+    "credits": 5,
+    "trimester": 5,
+    "language": "en",
+    "capacity": 60,
+    "createdAt": "2026-09-01T08:00:00.000Z",
+    "updatedAt": "2026-09-01T08:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1002-4a02-9002-000000000002",
+    "code": "CS1101",
+    "title": "Introduction to Programming",
+    "credits": 5,
+    "trimester": 1,
+    "language": "en",
+    "capacity": 120,
+    "createdAt": "2026-09-02T09:15:00.000Z",
+    "updatedAt": "2026-09-02T09:15:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1003-4a03-9003-000000000003",
+    "code": "SE2204",
+    "title": "Design and Analysis of Algorithms",
+    "credits": 5,
+    "trimester": 4,
+    "language": "en",
+    "capacity": 90,
+    "createdAt": "2026-09-03T10:30:00.000Z",
+    "updatedAt": "2026-09-03T10:30:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1004-4a04-9004-000000000004",
+    "code": "VP1213",
+    "title": "Computational Mathematics",
+    "credits": 4,
+    "trimester": 5,
+    "language": "en",
+    "capacity": 75,
+    "createdAt": "2026-09-04T11:00:00.000Z",
+    "updatedAt": "2026-09-04T11:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1005-4a05-9005-000000000005",
+    "code": "COA2101",
+    "title": "Computer Organisation and Architecture",
+    "credits": 5,
+    "trimester": 5,
+    "language": "en",
+    "capacity": 80,
+    "createdAt": "2026-09-05T12:00:00.000Z",
+    "updatedAt": "2026-09-05T12:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1006-4a06-9006-000000000006",
+    "code": "KZ1102",
+    "title": "Kazakh Language for Academic Purposes",
+    "credits": 3,
+    "trimester": 2,
+    "language": "kz",
+    "capacity": 35,
+    "createdAt": "2026-09-06T13:20:00.000Z",
+    "updatedAt": "2026-09-06T13:20:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1007-4a07-9007-000000000007",
+    "code": "RU1202",
+    "title": "Russian Language 2 (B1 Level)",
+    "credits": 3,
+    "trimester": 5,
+    "language": "ru",
+    "capacity": 30,
+    "createdAt": "2026-09-07T14:10:00.000Z",
+    "updatedAt": "2026-09-07T14:10:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1008-4a08-9008-000000000008",
+    "code": "NMD3101",
+    "title": "Native Mobile Development (SwiftUI)",
+    "credits": 5,
+    "trimester": 5,
+    "language": "en",
+    "capacity": 45,
+    "createdAt": "2026-09-08T15:00:00.000Z",
+    "updatedAt": "2026-09-08T15:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1009-4a09-9009-000000000009",
+    "code": "SS3205",
+    "title": "Storage Systems (Huawei Track)",
+    "credits": 4,
+    "trimester": 5,
+    "language": "ru",
+    "capacity": 40,
+    "createdAt": "2026-09-09T16:00:00.000Z",
+    "updatedAt": "2026-09-09T16:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-1010-4a10-9010-000000000010",
+    "code": "HIST1001",
+    "title": "Modern History of Kazakhstan",
+    "credits": 5,
+    "trimester": 1,
+    "language": "kz",
+    "capacity": 100,
+    "createdAt": "2026-09-10T17:00:00.000Z",
+    "updatedAt": "2026-09-10T17:00:00.000Z"
+  },
+  {
+    "id": "c2065145-fca4-4805-bc2e-3be3a648c892",
+    "code": "XSS1001",
+    "title": "<script>alert(1)</script>",
+    "credits": 3,
+    "trimester": 4,
+    "language": "en",
+    "capacity": 25,
+    "createdAt": "2026-12-18T18:32:13.633Z",
+    "updatedAt": "2026-12-18T18:32:13.633Z"
+  }
+]

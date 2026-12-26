@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h2>Error <%= status %></h2>
+  <div class="error-box" role="alert">
+    <p><strong><%= message %></strong></p>
+    <% if (details && typeof details === 'object') { %>
+      <ul>
+        <% Object.values(details).forEach((detail) => { %>
+          <li><%= detail %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+  <div class="actions">
+    <a href="/courses" class="btn btn-primary">Go to Courses</a>
+    <a href="/" class="btn btn-secondary">Back Home</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

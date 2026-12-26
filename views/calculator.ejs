@@ -1,0 +1,101 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h2>AITU Credit-Weighted GPA Calculator</h2>
+  <p class="lead">Enter your courses, credits (1&ndash;10), and percentage scores (0&ndash;100) to calculate your GPA on the AITU scale.</p>
+
+  <% const errorList = Object.values(errors || {}); %>
+  <% if (errorList.length > 0) { %>
+    <div class="error-box" role="alert">
+      <strong>Validation failed:</strong>
+      <ul>
+        <% errorList.forEach((msg) => { %>
+          <li><%= msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/calculator" method="POST" id="gpa-form">
+    <div id="courses-container">
+      <% courses.forEach((course, index) => { const n = index + 1; %>
+        <div class="course-row">
+          <div class="field">
+            <label for="courseName-<%= n %>">Course Title</label>
+            <input id="courseName-<%= n %>" name="courseName" type="text" required minlength="2" maxlength="80" value="<%= course.name %>">
+          </div>
+          <div class="field">
+            <label for="credits-<%= n %>">Credits (1&ndash;10)</label>
+            <input id="credits-<%= n %>" name="credits" type="number" required min="1" max="10" step="1" value="<%= course.credits %>">
+          </div>
+          <div class="field">
+            <label for="percentage-<%= n %>">Percentage (0&ndash;100)</label>
+            <input id="percentage-<%= n %>" name="percentage" type="number" required min="0" max="100" step="0.01" value="<%= course.percentage %>">
+          </div>
+          <button type="button" class="btn btn-danger remove-row-btn" aria-label="Remove course">&times;</button>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="add-course-btn" class="btn btn-secondary">+ Add Course Row</button>
+      <button type="submit" class="btn btn-primary">Calculate GPA</button>
+    </div>
+  </form>
+</section>
+
+<% if (result) { %>
+  <%
+    const badgeClass =
+      result.gpa >= 3.5 ? 'badge-green' : result.gpa >= 2.0 ? 'badge-yellow' : 'badge-red';
+  %>
+  <section class="card">
+    <h2>Calculation Result</h2>
+    <p><strong>Credit-Weighted GPA:</strong> <%= result.gpa.toFixed(2) %> / 4.00 (Total Credits: <%= result.totalCredits %>)</p>
+    <div class="badge <%= badgeClass %>"><%= result.standing %></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Credits</th>
+            <th>Percentage</th>
+            <th>Letter</th>
+            <th>GPA Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% result.courses.forEach((c) => { %>
+            <tr>
+              <td><%= c.name %></td>
+              <td><%= c.credits %></td>
+              <td><%= c.percentage %>%</td>
+              <td><strong><%= c.letter %></strong></td>
+              <td><%= c.points.toFixed(2) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% } %>
+
+<section class="card">
+  <h2>Recent Calculations</h2>
+  <% if (history && history.length > 0) { %>
+    <ul class="history-list">
+      <% history.forEach((item) => { %>
+        <li>
+          <strong>GPA <%= Number(item.result.gpa).toFixed(2) %></strong>
+          (<%= item.result.standing %>) &mdash; <%= item.result.totalCredits %> credits &middot;
+          <small><%= item.createdAt %></small>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p>No calculation records yet.</p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
